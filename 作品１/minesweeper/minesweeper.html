@@ -1,0 +1,91 @@
+<!-- /minesweeper/minesweeper.html -->
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>マインスイーパ</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="page">
+  <div class="gameShell">
+    <header class="topbar card gameTitle">
+      <a class="backLink" href="../index.html">← メニュー</a>
+      <h1>マインスイーパ</h1>
+      <div class="badge">右クリックで旗</div>
+    </header>
+
+    <main class="card" style="padding:14px;">
+      <div class="twoCol">
+        <section class="panel">
+          <div class="stats">
+            <div class="stat"><div class="k">残り地雷(目安)</div><div class="v" id="msMinesLeft">0</div></div>
+            <div class="stat"><div class="k">タイム</div><div class="v"><span id="msTime">0</span>s</div></div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><div class="k">状態</div><div class="v" id="msStatus">準備</div></div>
+            <div class="stat"><div class="k">盤面</div><div class="v"><span id="msW">0</span>×<span id="msH">0</span></div></div>
+          </div>
+
+          <div class="formRow">
+            <div class="field">
+              <label>難易度</label>
+              <select id="msPreset" class="selectLike">
+                <option value="beginner">初級 9×9 / 10</option>
+                <option value="intermediate" selected>中級 16×16 / 40</option>
+                <option value="expert">上級 18×18 / 75</option>
+                <option value="custom">カスタム</option>
+              </select>
+              <div class="val"><span id="msPresetHint">中級</span></div>
+            </div>
+            <div class="field">
+              <label>地雷数</label>
+              <input id="msMines" type="number" min="1" step="1" value="40" />
+              <div class="val"><span id="msMinesMax">-</span> まで</div>
+            </div>
+          </div>
+
+          <div class="formRow">
+            <div class="field">
+              <label>横 N</label>
+              <input id="msWidth" type="range" min="8" max="18" value="16" />
+              <div class="val"><span id="msWidthVal">16</span></div>
+            </div>
+            <div class="field">
+              <label>縦 Y</label>
+              <input id="msHeight" type="range" min="8" max="18" value="16" />
+              <div class="val"><span id="msHeightVal">16</span></div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="primary" id="msNew">新規</button>
+            <button class="ghost" id="msRestart">リスタート</button>
+            <button class="ghost" id="msHint">操作ヒント</button>
+          </div>
+
+          <div class="hint" id="msHintBox" style="display:none;">
+            左クリック: 開く。右クリック: 旗。<br>
+            最初のクリックは地雷なし(周囲も安全寄せ)。<br>
+            数字マスをダブルクリック: 周囲の旗が一致したら一気に開く(チョード)。
+          </div>
+
+          <div class="footerRow">
+            <div class="toast" id="msToast"></div>
+            <div>操作: クリック / 右クリック / ダブルクリック</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="msGridWrap">
+            <div class="msGrid" id="msGrid" aria-label="マインスイーパ盤面"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./minesweeper.js"></script>
+</body>
+</html>

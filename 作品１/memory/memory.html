@@ -1,0 +1,50 @@
+<!-- memory.html -->
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>神経衰弱</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="page">
+  <div class="gameShell">
+    <header class="topbar card gameTitle">
+      <a class="backLink" href="../index.html">← メニュー</a>
+      <h1>神経衰弱</h1>
+      <div class="badge">めくって揃える</div>
+    </header>
+
+    <main class="card" style="padding:14px;">
+      <div class="twoCol">
+        <section class="panel">
+          <div class="stats">
+            <div class="stat"><div class="k">試行</div><div class="v" id="memTries">0</div></div>
+            <div class="stat"><div class="k">揃えた数</div><div class="v"><span id="memPairs">0</span>/<span id="memTotal">8</span></div></div>
+          </div>
+
+          <div class="controls">
+            <button class="primary" id="memNew">シャッフル</button>
+            <button id="memEasy">かんたん</button>
+            <button class="ghost" id="memHard">むずかしい</button>
+            <button class="ghost" id="memPeek">一瞬チラ見</button>
+          </div>
+
+          <div class="hint">同じ絵柄を2枚見つけたら勝ち。連続で当てると気持ちいい。</div>
+
+          <div class="footerRow">
+            <div class="toast" id="memToast"></div>
+            <div>操作: クリック</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="memGrid" id="memGrid" aria-label="神経衰弱盤面"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./memory.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!-- enclosure.html -->
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>囲いスコア</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="page">
+  <div class="gameShell">
+    <header class="topbar card gameTitle">
+      <a class="backLink" href="../index.html">← メニュー</a>
+      <h1>囲いスコア</h1>
+      <div class="badge">角も壁になる</div>
+    </header>
+
+    <main class="card" style="padding:14px;">
+      <div class="twoCol">
+        <section class="panel">
+          <div class="stats">
+            <div class="stat"><div class="k">スコア(囲まれたマス)</div><div class="v" id="enScore">0</div></div>
+            <div class="stat"><div class="k">最大の枠</div><div class="v" id="enBest">0</div></div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><div class="k">残り障害物</div><div class="v" id="enRemain">10</div></div>
+            <div class="stat"><div class="k">盤面</div><div class="v"><span id="enW">16</span>×<span id="enH">16</span></div></div>
+          </div>
+
+          <div class="formRow">
+            <div class="field">
+              <label>横 N</label>
+              <input id="enWidth" type="range" min="8" max="18" value="16" />
+              <div class="val"><span id="enWidthVal">16</span></div>
+            </div>
+            <div class="field">
+              <label>縦 Y</label>
+              <input id="enHeight" type="range" min="8" max="18" value="16" />
+              <div class="val"><span id="enHeightVal">16</span></div>
+            </div>
+          </div>
+
+          <div class="formRow">
+            <div class="field">
+              <label>最初の障害物密度</label>
+              <input id="enDensity" type="range" min="0" max="35" value="22" />
+              <div class="val"><span id="enDensityVal">22</span>%</div>
+            </div>
+            <div class="field">
+              <label>持ち障害物</label>
+              <input id="enStock" type="range" min="3" max="25" value="10" />
+              <div class="val"><span id="enStockVal">10</span>個</div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="primary" id="enNew">新規生成</button>
+            <button id="enUndo">取り消し</button>
+            <button class="ghost" id="enReset">配置だけ戻す</button>
+            <button class="ghost" id="enClear">全部片付け</button>
+            <button class="ghost" id="enHint">操作ヒント</button>
+          </div>
+
+          <div class="hint" id="enHintBox" style="display:none;">
+            左クリックで障害物を置く。<b>Shift+クリック</b>か<b>右クリック</b>で自分の障害物を回収。<br>
+            外周に触れている空間は水が漏れるのでスコアにならない。<br>
+            障害物は<b>角でも辺でも</b>触れると壁として効くように、斜め漏れも判定してる。
+          </div>
+
+          <div class="footerRow">
+            <div class="toast" id="enToast"></div>
+            <div>操作: クリック / Shift+クリック / 右クリック</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="enGridWrap">
+            <div class="enGrid" id="enGrid" aria-label="囲い盤面"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./enclosure.js"></script>
+</body>
+</html>

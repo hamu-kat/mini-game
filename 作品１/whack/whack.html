@@ -1,0 +1,50 @@
+<!-- whack.html -->
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>モグラ叩き</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="page">
+  <div class="gameShell">
+    <header class="topbar card gameTitle">
+      <a class="backLink" href="../index.html">← メニュー</a>
+      <h1>モグラ叩き</h1>
+      <div class="badge">反射神経</div>
+    </header>
+
+    <main class="card" style="padding:14px;">
+      <div class="twoCol">
+        <section class="panel">
+          <div class="stats">
+            <div class="stat"><div class="k">スコア</div><div class="v" id="whScore">0</div></div>
+            <div class="stat"><div class="k">残り</div><div class="v" id="whTime">20</div></div>
+          </div>
+
+          <div class="controls">
+            <button class="primary" id="whStart">スタート</button>
+            <button id="whStop">やめる</button>
+            <button class="ghost" id="whSlow">ゆっくり</button>
+            <button class="ghost" id="whFast">はやい</button>
+          </div>
+
+          <div class="hint">出てきたら叩く。叩けたら +1。空振りは特に何も起きない。</div>
+
+          <div class="footerRow">
+            <div class="toast" id="whToast"></div>
+            <div>操作: クリック</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="whGrid" id="whGrid" aria-label="モグラ穴"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./whack.js"></script>
+</body>
+</html>

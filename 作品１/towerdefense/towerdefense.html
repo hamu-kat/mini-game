@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>タワーディフェンス</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="page">
+  <div class="gameShell">
+    <header class="topbar card gameTitle">
+      <a class="backLink" href="../index.html">← メニュー</a>
+      <h1>タワーディフェンス</h1>
+      <div class="badge">クリックで設置・選択</div>
+    </header>
+
+    <main class="card" style="padding:14px;">
+      <div class="twoCol">
+        <section class="panel">
+          <div class="stats">
+            <div class="stat"><div class="k">資金</div><div class="v" id="tdMoney">0</div></div>
+            <div class="stat"><div class="k">ライフ</div><div class="v" id="tdLives">0</div></div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><div class="k">WAVE</div><div class="v" id="tdWave">0</div></div>
+            <div class="stat"><div class="k">状態</div><div class="v" id="tdStatus">準備</div></div>
+          </div>
+
+          <div class="tdShop card" style="padding:12px; margin-top:10px;">
+            <div class="tdShopHead">
+              <div class="tdShopTitle">タワーショップ</div>
+              <div class="tdShopHint">道(黄色)と×タイルには置けない / 色付きタイルはバフ</div>
+            </div>
+
+            <div class="card" style="margin-top:10px; padding:10px;">
+              <div style="font-size:12px; opacity:.9; margin-bottom:6px;">バフ床の説明</div>
+              <div aria-label="タイル凡例" style="display:flex; flex-wrap:wrap; gap:10px; font-size:12px; opacity:.9;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="width:14px;height:14px;display:inline-block;border:1px solid rgba(255,255,255,.14);background:
+                    linear-gradient(45deg, transparent 45%, rgba(255,255,255,.18) 45%, rgba(255,255,255,.18) 55%, transparent 55%),
+                    linear-gradient(-45deg, transparent 45%, rgba(255,255,255,.18) 45%, rgba(255,255,255,.18) 55%, transparent 55%),
+                    rgba(255,255,255,.03);
+                  "></span>
+                  <span>×：設置不可</span>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="width:14px;height:14px;display:inline-block;border:1px solid rgba(255,120,120,.22);background:rgba(255,120,120,.10);"></span>
+                  <span>攻撃+：ダメージ1.18倍</span>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="width:14px;height:14px;display:inline-block;border:1px solid rgba(170,160,255,.22);background:rgba(170,160,255,.10);"></span>
+                  <span>射程+：射程1.14倍</span>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="width:14px;height:14px;display:inline-block;border:1px solid rgba(140,255,245,.22);background:rgba(140,255,245,.10);"></span>
+                  <span>速度+：攻撃間隔0.88倍</span>
+                </div>
+              </div>
+              <div style="margin-top:8px; font-size:12px; opacity:.75; line-height:1.4;">
+                バフは置いたタワーに固定。別タイルへ移動はできない（売却して置き直し）。
+              </div>
+            </div>
+            <div class="tdTowerGrid" id="tdTowerGrid"></div>
+            <div class="tdMiniRow">
+              <button class="ghost" id="tdModeBuild">設置モード</button>
+              <button class="ghost" id="tdModeSelect">選択モード</button>
+              <button class="ghost" id="tdSpeed">速度 x1</button>
+            </div>
+          </div>
+
+          <div class="tdInspector card" style="padding:12px; margin-top:10px;">
+            <div class="tdShopHead">
+              <div class="tdShopTitle">タワー情報</div>
+              <div class="tdShopHint" id="tdInspectHint">未選択</div>
+            </div>
+            <div class="tdInspectBody">
+              <div class="tdKV"><div class="k">名前</div><div class="v" id="tdSelName">-</div></div>
+              <div class="tdKV"><div class="k">Lv</div><div class="v" id="tdSelLv">-</div></div>
+              <div class="tdKV"><div class="k">射程</div><div class="v" id="tdSelRange">-</div></div>
+              <div class="tdKV"><div class="k">DPS</div><div class="v" id="tdSelDps">-</div></div>
+              <div class="tdKV"><div class="k">特性</div><div class="v" id="tdSelTags">-</div></div>
+            </div>
+            <div class="tdMiniRow">
+              <button class="primary" id="tdUpgrade">強化</button>
+              <button class="ghost" id="tdSell">売却</button>
+              <button class="ghost" id="tdDeselect">解除</button>
+            </div>
+            <div class="tdSubNote" id="tdUpgradeInfo">-</div>
+          </div>
+
+          <div class="controls" style="margin-top:10px;">
+            <button class="primary" id="tdStart">WAVE開始</button>
+            <button class="ghost" id="tdAuto">自動開始 OFF</button>
+            <button class="ghost" id="tdPause">一時停止</button>
+            <button class="ghost" id="tdNew">新規</button>
+          </div>
+
+          <div class="footerRow">
+            <div class="toast" id="tdToast"></div>
+            <div>操作: クリック(設置/選択) / 右クリック(売却) / Shift+クリック(強化)</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="tdWrap">
+            <canvas id="tdCanvas" width="480" height="720" aria-label="タワーディフェンス盤面"></canvas>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./towerdefense.js"></script>
+</body>
+</html>
